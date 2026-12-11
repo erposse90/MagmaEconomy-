@@ -1,0 +1,101 @@
+# MagmaEconomy configuration
+# ===========================
+# Legacy hybrid servers only (Magma/Mohist, Minecraft 1.12.2 - 1.16.5).
+# On modern Pixelmon (1.20+, NeoForge) hybrid servers are not supported by
+# the Pixelmon team, so this bridge cannot work there.
+
+# Language of the plugin messages: "en" or "it".
+# Messages live in messages_en.yml / messages_it.yml and can be edited freely.
+language: en
+
+# Balance given to a player the first time they join.
+startBalance: 500.0
+
+# Currency names shown by Vault-compatible plugins.
+currency:
+  singular: "Money"
+  plural: "Money"
+
+# Append every balance change to transactions.log in the plugin folder.
+# Useful for admins to audit who moved money, and when.
+transaction-log:
+  enabled: true
+
+# Check SpigotMC once at startup for a newer version and log a notice.
+# Set enabled: false to disable the outgoing request entirely.
+update-check:
+  enabled: true
+  url: "https://api.spigotmc.org/legacy/update.php?resource=95877"
+
+# Items that can be converted INTO money with /convert (item in main hand).
+# Price is per single item, decimal allowed (use a dot).
+# Mod items use the syntax MODNAME_OBJECT_NAME, e.g. PIXELMON_POKE_BALL.
+convert:
+  STONE: 1.0
+  EMERALD: 5.5
+  REDSTONE: 3.2
+  PIXELMON_POKE_BALL: 4.0
+
+# Item bought with /convert <money>: money is turned back into this item,
+# at most one stack (64) at a time. Use an item that stacks to 64.
+# Syntax: modname:object_name (or modname_object_name).
+# "coin" is the price of ONE item, as a whole number.
+reconvert:
+  obj: "pixelmon:poke_ball"
+  coin: 20
+
+# ---- Modules ------------------------------------------------------------
+# Every module can be switched on/off independently.
+# - economy: balances, /pay, /convert, Pixelmon bridge, Vault provider.
+#   Turning it off also disables bank and loans (they move wallet money);
+#   authentication keeps working on its own.
+# - bank: separate bank balance with GUI (/bank), deposits/withdrawals.
+# - loans: one active loan at a time (works even if bank is off).
+# - auth: register/login protection. DEFAULT OFF on purpose: upgrading
+#   must never lock existing players out. Turn it on when you are ready,
+#   then players register at next join.
+modules:
+  economy:
+    enabled: true
+  bank:
+    enabled: true
+  loans:
+    enabled: true
+  auth:
+    enabled: false
+
+# ---- Authentication (only used when modules.auth.enabled is true) -------
+auth:
+  # ask = each new player chooses in a GUI: typed password or visual
+  # item combination. normal = typed only. visual = combination only.
+  method: ask
+  # Items to click in sequence for the visual password: 5 or 6.
+  # Longer is safer; 12 items are offered, so 6 clicks = 12^6 combos.
+  visual-length: 6
+  # Minimum length of a typed password.
+  min-password-length: 6
+  # Seconds to log in before being kicked (0 = no timeout).
+  timeout-seconds: 60
+  # Failed attempts before a temporary lockout, and its length.
+  max-attempts: 5
+  lockout-seconds: 300
+  # Remember a login from the same IP for this many minutes
+  # (0 = log in at every join). In-memory only, resets on restart.
+  session-minutes: 0
+  # PBKDF2 iterations for password/combination hashes. Higher is safer
+  # and slower; 60000 is a good balance for a game server.
+  hash-iterations: 60000
+
+# ---- Bank ----------------------------------------------------------------
+bank:
+  # Quick amounts shown as buttons in the /bank GUI (max 4 used).
+  preset-amounts: [100, 500, 1000, 5000]
+
+# ---- Loans ---------------------------------------------------------------
+# One active loan at a time. Interest is a flat percentage applied ONCE
+# when the loan is taken (no compounding, no daily accrual): borrowing
+# 1000 at 10% means repaying 1100 in total, shown before confirming.
+loans:
+  min: 100.0
+  max: 10000.0
+  interest-percent: 10.0

@@ -1,0 +1,114 @@
+name: MagmaEconomy
+author: Erposse90
+version: 1.6.0-beta
+description: Economy, bank, loans and authentication for Pixelmon/Vault hybrid servers
+main: io.github.erposse90.magmaeconomy.MagmaEconomyPlugin
+# NOTE: the original plugin.yml declared "softdepend" twice, so only one of
+# the two was honoured by the YAML parser. Both belong in a single list.
+softdepend: [Vault, Pixelmon]
+commands:
+  balance:
+    description: See your own or another player's balance
+    aliases: [bal]
+    usage: /balance [player]
+  convert:
+    description: Convert the item in your hand to money, or money to the configured item
+    aliases: [change]
+    usage: /convert [money]
+  pay:
+    description: Pay another player
+    usage: /pay <money> <player>
+  setbalance:
+    description: Set your own or another player's balance
+    aliases: [setbal]
+    usage: /setbalance <money> [player]
+  adminpay:
+    description: Give money to yourself or another player (admin)
+    aliases: [apay]
+    usage: /adminpay <money> [player]
+  admintake:
+    description: Take money from yourself or another player (admin)
+    aliases: [atake]
+    usage: /admintake <money> [player]
+  withdraw:
+    description: Convert Vault money into Pixelmon money (PokeCoin)
+    aliases: [wit]
+    usage: /withdraw <money>
+  deposit:
+    description: Convert Pixelmon money (PokeCoin) into Vault money
+    aliases: [dep]
+    usage: /deposit <money>
+  bank:
+    description: Open the bank GUI, or deposit/withdraw/loan/repay
+    usage: /bank [deposit|withdraw|loan|repay|balance] [amount]
+  magma:
+    description: Open the MagmaEconomy hub GUI
+    usage: /magma
+  register:
+    description: Register your account (auth module)
+    aliases: [reg]
+    usage: /register [password] [password]
+  login:
+    description: Log in to your account (auth module)
+    aliases: [l]
+    usage: /login [password]
+  changepassword:
+    description: Change your password or visual combination (auth module)
+    usage: /changepassword [old] [new] [new]
+  unregister:
+    description: Delete your account (auth module)
+    usage: /unregister [password]
+  authreset:
+    description: Delete a player's auth account (admin)
+    usage: /authreset <player>
+
+permissions:
+  magmaeconomy.balance:
+    description: Use /balance
+    default: true
+  magmaeconomy.balance.others:
+    description: See other players' balances with /balance
+    default: op
+  magmaeconomy.convert:
+    description: Use /convert
+    default: true
+  magmaeconomy.pay:
+    description: Use /pay
+    default: true
+  magmaeconomy.deposit:
+    description: Use /deposit
+    default: true
+  magmaeconomy.withdraw:
+    description: Use /withdraw
+    default: true
+  magmaeconomy.setbalance:
+    description: Use /setbalance
+    default: op
+  magmaeconomy.adminpay:
+    description: Use /adminpay
+    default: op
+  magmaeconomy.admintake:
+    description: Use /admintake
+    default: op
+
+  magmaeconomy.bank:
+    description: Use /bank
+    default: true
+  magmaeconomy.magma:
+    description: Use /magma
+    default: true
+  magmaeconomy.register:
+    description: Use /register
+    default: true
+  magmaeconomy.login:
+    description: Use /login
+    default: true
+  magmaeconomy.changepassword:
+    description: Use /changepassword
+    default: true
+  magmaeconomy.unregister:
+    description: Use /unregister
+    default: true
+  magmaeconomy.auth.admin:
+    description: Use /authreset
+    default: op
